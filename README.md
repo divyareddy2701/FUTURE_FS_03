@@ -9,7 +9,7 @@ A professional business website built for **Pochampally Loomhouse**, a fictional
 
 The site tells the studio's craft story, walks visitors through the actual 4-stage weaving process, showcases their product collections, and lets visitors send an enquiry to book a studio visit or place a custom order.
 
-**Live demo:** _add your Netlify URL here after deploying_
+**Live Demo:** https://pochampally-loomhouse.netlify.app
 
 ## Tech stack
 
