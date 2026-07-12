@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pochampally Loomhouse — Handwoven Ikat, Dyed by Hand</title>
+<meta name="description" content="Pochampally Loomhouse crafts authentic handwoven ikat sarees, dupattas, stoles and home textiles from Telangana's Bhoodan Pochampally weaving tradition. Book a studio visit or place a custom order.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;1,9..144,450&family=Work+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --indigo-deep:#1B2A41;
+    --indigo-shade:#132033;
+    --ink:#211A14;
+    --rust:#A8432B;
+    --turmeric:#D6A23C;
+    --madder:#C97B84;
+    --cotton:#EFE7D6;
+    --cotton-dim:#E3D9C4;
+    --cotton-line: rgba(239,231,214,0.14);
+    --max-w: 1180px;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; }
+  }
+
+  body{
+    margin:0;
+    background:var(--cotton);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    font-weight:400;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    margin:0;
+    color:inherit;
+  }
+
+  .eyebrow{
+    font-family:'Space Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    opacity:0.7;
+  }
+
+  a{ color:inherit; }
+
+  .wrap{
+    max-width:var(--max-w);
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* ---------- NAV ---------- */
+  header.site{
+    position:sticky; top:0; z-index:50;
+    background:var(--indigo-deep);
+    border-bottom:1px solid var(--cotton-line);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:76px;
+    color:var(--cotton);
+  }
+  .brand{
+    display:flex; align-items:center; gap:12px;
+    font-family:'Fraunces', serif; font-weight:600; font-size:1.15rem;
+    color:var(--cotton);
+    text-decoration:none;
+  }
+  .brand svg{ flex-shrink:0; }
+  nav.wrap ul{
+    list-style:none; display:flex; gap:34px; margin:0; padding:0;
+    font-size:0.92rem;
+  }
+  nav.wrap a.nav-link{
+    text-decoration:none; color:var(--cotton-dim);
+    border-bottom:1px solid transparent;
+    padding-bottom:4px;
+    transition:border-color .2s ease, color .2s ease;
+  }
+  nav.wrap a.nav-link:hover, nav.wrap a.nav-link:focus-visible{
+    color:var(--turmeric); border-color:var(--turmeric);
+  }
+  .nav-cta{
+    background:var(--rust); color:var(--cotton);
+    padding:10px 20px; border-radius:2px;
+    font-size:0.88rem; text-decoration:none;
+    border:1px solid var(--rust);
+    transition:background .2s ease;
+  }
+  .nav-cta:hover{ background:#8f3822; }
+  :focus-visible{ outline:2px solid var(--turmeric); outline-offset:3px; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    background:var(--indigo-deep);
+    color:var(--cotton);
+    overflow:hidden;
+    padding:96px 0 0;
+  }
+  .hero .wrap{
+    display:grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap:48px;
+    align-items:center;
+    position:relative; z-index:2;
+    padding-bottom:64px;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem, 5vw, 4.1rem);
+    line-height:1.04;
+    color:var(--cotton);
+  }
+  .hero h1 em{
+    font-style:italic; color:var(--turmeric);
+  }
+  .hero p.lede{
+    margin-top:22px; max-width:46ch;
+    color:var(--cotton-dim);
+    font-size:1.08rem;
+  }
+  .hero-ctas{ display:flex; gap:16px; margin-top:34px; flex-wrap:wrap; }
+  .btn{
+    display:inline-block; padding:13px 26px;
+    text-decoration:none; font-size:0.95rem;
+    border-radius:2px; border:1px solid transparent;
+    transition:transform .18s ease, background .18s ease;
+  }
+  .btn-primary{ background:var(--turmeric); color:var(--indigo-shade); font-weight:500; }
+  .btn-primary:hover{ transform:translateY(-2px); background:#e2b459; }
+  .btn-ghost{ border-color:var(--cotton-line); color:var(--cotton); }
+  .btn-ghost:hover{ border-color:var(--turmeric); color:var(--turmeric); }
+
+  .hero-panel{
+    aspect-ratio:4/5;
+    border-radius:2px;
+    position:relative;
+    overflow:hidden;
+    border:1px solid var(--cotton-line);
+  }
+
+  .ikat-strip{
+    height:104px;
+    width:100%;
+    position:relative;
+    z-index:1;
+    filter: url(#ikatBlur);
+  }
+
+  /* thread stat bar */
+  .stat-bar{
+    background:var(--indigo-shade);
+    border-top:1px solid var(--cotton-line);
+    color:var(--cotton-dim);
+  }
+  .stat-bar .wrap{
+    display:flex; justify-content:space-between; gap:24px;
+    padding:22px 32px; flex-wrap:wrap;
+  }
+  .stat{ text-align:left; }
+  .stat .num{
+    font-family:'Space Mono', monospace; font-size:1.4rem; color:var(--turmeric);
+  }
+  .stat .label{ font-size:0.78rem; letter-spacing:0.05em; text-transform:uppercase; opacity:0.8; }
+
+  /* ---------- SECTION GENERIC ---------- */
+  section{ padding:96px 0; }
+  .section-head{ max-width:640px; margin-bottom:56px; }
+  .section-head .eyebrow{ color:var(--rust); }
+  .section-head h2{ font-size:clamp(1.9rem, 3.4vw, 2.6rem); margin-top:14px; }
+
+  /* ---------- STORY ---------- */
+  .story .wrap{
+    display:grid; grid-template-columns: 0.85fr 1.15fr; gap:64px; align-items:start;
+  }
+  .story-visual{
+    aspect-ratio:1/1.15;
+    border-radius:2px;
+    filter:url(#ikatBlur2);
+  }
+  .story-copy p{ margin:0 0 18px; color:#3a322a; max-width:56ch; }
+  .story-copy p:last-child{ margin-bottom:0; }
+
+  /* ---------- PROCESS (genuine sequence) ---------- */
+  .process{ background:var(--indigo-deep); color:var(--cotton); }
+  .process .section-head .eyebrow{ color:var(--turmeric); }
+  .process-track{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:1px;
+    background:var(--cotton-line);
+    border:1px solid var(--cotton-line);
+  }
+  .process-step{
+    background:var(--indigo-deep); padding:34px 28px; position:relative;
+  }
+  .process-step .step-no{
+    font-family:'Space Mono', monospace; color:var(--rust);
+    font-size:0.85rem; display:block; margin-bottom:18px;
+  }
+  .process-step h3{ font-size:1.15rem; color:var(--cotton); margin-bottom:10px; font-weight:600; }
+  .process-step p{ color:var(--cotton-dim); font-size:0.92rem; margin:0; }
+
+  /* ---------- COLLECTIONS ---------- */
+  .collections-grid{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:22px;
+  }
+  .swatch-card{
+    border:1px solid rgba(33,26,20,0.12);
+    border-radius:2px; overflow:hidden;
+    background:#fff;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .swatch-card:hover{ transform:translateY(-4px); box-shadow:0 14px 30px rgba(33,26,20,0.12); }
+  .swatch-img{ aspect-ratio:3/4; width:100%; display:block; }
+  .swatch-body{ padding:18px 18px 22px; }
+  .swatch-body .eyebrow{ color:var(--rust); }
+  .swatch-body h3{ font-size:1.08rem; margin-top:6px; }
+  .swatch-body p{ font-size:0.86rem; color:#5b5148; margin:8px 0 0; }
+
+  /* ---------- TESTIMONIAL / PRESS ---------- */
+  .press{ background:var(--cotton-dim); }
+  .press .wrap{
+    display:grid; grid-template-columns:1.3fr 0.7fr; gap:56px; align-items:center;
+  }
+  .quote{
+    font-family:'Fraunces', serif; font-style:italic; font-weight:450;
+    font-size:clamp(1.3rem, 2.4vw, 1.75rem); line-height:1.5;
+    color:var(--indigo-shade);
+  }
+  .quote-attr{ margin-top:22px; font-family:'Work Sans'; font-style:normal; font-size:0.92rem; color:#5b5148; }
+  .press-mentions{ display:flex; flex-direction:column; gap:16px; }
+  .press-mentions .item{ font-family:'Space Mono', monospace; font-size:0.85rem; color:#5b5148; border-top:1px solid rgba(33,26,20,0.14); padding-top:14px; }
+  .press-mentions .item:first-child{ border-top:none; padding-top:0; }
+
+  /* ---------- VISIT / FORM ---------- */
+  .visit .wrap{
+    display:grid; grid-template-columns:0.9fr 1.1fr; gap:64px;
+  }
+  .visit-info h2{ font-size:clamp(1.9rem,3.2vw,2.5rem); }
+  .visit-info p{ color:#3a322a; max-width:44ch; margin-top:18px; }
+  .visit-meta{ margin-top:32px; display:flex; flex-direction:column; gap:14px; font-size:0.94rem; }
+  .visit-meta .k{ font-family:'Space Mono', monospace; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--rust); display:block; margin-bottom:3px; }
+
+  form.enquiry{
+    background:#fff; border:1px solid rgba(33,26,20,0.12);
+    padding:38px; border-radius:2px;
+  }
+  .field{ margin-bottom:20px; }
+  .field label{ display:block; font-size:0.85rem; margin-bottom:7px; color:#5b5148; }
+  .field input, .field select, .field textarea{
+    width:100%; padding:12px 14px; font-family:'Work Sans', sans-serif; font-size:0.95rem;
+    border:1px solid rgba(33,26,20,0.22); border-radius:2px; background:#fbf9f4; color:var(--ink);
+  }
+  .field textarea{ resize:vertical; min-height:96px; }
+  .field input:focus, .field select:focus, .field textarea:focus{
+    outline:2px solid var(--turmeric); outline-offset:1px; border-color:var(--turmeric);
+  }
+  .row-2{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .submit-btn{
+    background:var(--indigo-deep); color:var(--cotton); border:none;
+    padding:14px 30px; font-size:0.95rem; border-radius:2px; cursor:pointer;
+    transition:background .2s ease;
+  }
+  .submit-btn:hover{ background:var(--rust); }
+  .form-note{ font-size:0.8rem; color:#8a7f72; margin-top:14px; }
+  .form-success{
+    display:none; background:#F1E9D8; border:1px solid var(--turmeric);
+    padding:16px 18px; font-size:0.9rem; margin-top:16px; border-radius:2px;
+  }
+  .form-success.show{ display:block; }
+
+  /* ---------- FOOTER ---------- */
+  footer{ background:var(--indigo-shade); color:var(--cotton-dim); padding:56px 0 32px; }
+  footer .wrap{
+    display:grid; grid-template-columns:1.3fr 0.7fr 0.7fr; gap:40px;
+  }
+  footer h4{ color:var(--cotton); font-family:'Space Mono', monospace; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:16px; }
+  footer .brand-line{ font-family:'Fraunces', serif; font-size:1.3rem; color:var(--cotton); }
+  footer p{ font-size:0.88rem; max-width:36ch; margin-top:14px; }
+  footer ul{ list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:10px; font-size:0.9rem; }
+  footer ul a{ text-decoration:none; color:var(--cotton-dim); }
+  footer ul a:hover{ color:var(--turmeric); }
+  .footer-base{
+    border-top:1px solid var(--cotton-line); margin-top:44px; padding-top:20px;
+    font-size:0.8rem; opacity:0.7; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 900px){
+    nav.wrap ul{ display:none; }
+    .hero .wrap{ grid-template-columns:1fr; }
+    .hero-panel{ aspect-ratio:16/10; }
+    .story .wrap{ grid-template-columns:1fr; }
+    .process-track{ grid-template-columns:1fr 1fr; }
+    .collections-grid{ grid-template-columns:1fr 1fr; }
+    .press .wrap{ grid-template-columns:1fr; }
+    .visit .wrap{ grid-template-columns:1fr; }
+    footer .wrap{ grid-template-columns:1fr; }
+    .row-2{ grid-template-columns:1fr; }
+  }
+  @media (max-width: 560px){
+    .collections-grid{ grid-template-columns:1fr; }
+    .process-track{ grid-template-columns:1fr; }
+    section{ padding:64px 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SVG filters + reusable ikat patterns (signature visual system) -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <filter id="ikatBlur" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.06" numOctaves="2" seed="7" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="34" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="ikatBlur2" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018 0.09" numOctaves="2" seed="21" result="noise2"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise2" scale="22" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="ikatBlurSm" x="-30%" y="-30%" width="160%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03 0.14" numOctaves="2" seed="4" result="noise3"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise3" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <pattern id="zigzagRust" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(0)">
+      <rect width="26" height="26" fill="#A8432B"/>
+      <path d="M0 13 L13 0 L26 13 L13 26 Z" fill="#D6A23C" opacity="0.85"/>
+    </pattern>
+    <pattern id="zigzagIndigo" width="26" height="26" patternUnits="userSpaceOnUse">
+      <rect width="26" height="26" fill="#1B2A41"/>
+      <path d="M0 13 L13 0 L26 13 L13 26 Z" fill="#C97B84" opacity="0.8"/>
+    </pattern>
+    <pattern id="zigzagTurmeric" width="26" height="26" patternUnits="userSpaceOnUse">
+      <rect width="26" height="26" fill="#D6A23C"/>
+      <path d="M0 13 L13 0 L26 13 L13 26 Z" fill="#1B2A41" opacity="0.85"/>
+    </pattern>
+    <pattern id="zigzagMadder" width="26" height="26" patternUnits="userSpaceOnUse">
+      <rect width="26" height="26" fill="#C97B84"/>
+      <path d="M0 13 L13 0 L26 13 L13 26 Z" fill="#EFE7D6" opacity="0.9"/>
+    </pattern>
+  </defs>
+</svg>
+
+<header class="site">
+  <nav class="wrap" aria-label="Primary">
+    <a class="brand" href="#top">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+        <rect width="30" height="30" fill="#A8432B"/>
+        <path d="M0 15 L15 0 L30 15 L15 30 Z" fill="#D6A23C"/>
+      </svg>
+      Pochampally Loomhouse
+    </a>
+    <ul>
+      <li><a class="nav-link" href="#story">Our Story</a></li>
+      <li><a class="nav-link" href="#process">The Weave</a></li>
+      <li><a class="nav-link" href="#collections">Collections</a></li>
+      <li><a class="nav-link" href="#visit">Visit</a></li>
+    </ul>
+    <a class="nav-cta" href="#visit">Book a Visit</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-label="Introduction">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow" style="color:var(--turmeric)">Bhoodan Pochampally, Telangana</span>
+        <h1 style="margin-top:16px">Threads dyed by hand,<br><em>woven true to their pattern.</em></h1>
+        <p class="lede">Pochampally Loomhouse is a family collective of handloom weavers keeping the resist-dye ikat tradition alive — every saree, dupatta and stole tied, dyed and woven thread by thread, exactly as our grandmothers taught us.</p>
+        <div class="hero-ctas">
+          <a href="#visit" class="btn btn-primary">Book a studio visit</a>
+          <a href="#collections" class="btn btn-ghost">View collections</a>
+        </div>
+      </div>
+      <div class="hero-panel" aria-hidden="true">
+        <svg viewBox="0 0 400 500" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+          <rect width="400" height="500" fill="url(#zigzagIndigo)" filter="url(#ikatBlur)"/>
+        </svg>
+      </div>
+    </div>
+    <div class="ikat-strip" aria-hidden="true">
+      <svg viewBox="0 0 1200 104" width="100%" height="100%" preserveAspectRatio="none">
+        <rect width="1200" height="104" fill="url(#zigzagTurmeric)"/>
+      </svg>
+    </div>
+    <div class="stat-bar">
+      <div class="wrap">
+        <div class="stat"><span class="num">38</span><span class="label">Weaver families</span></div>
+        <div class="stat"><span class="num">3–5</span><span class="label">Days per saree</span></div>
+        <div class="stat"><span class="num">100%</span><span class="label">Natural &amp; azo-free dyes</span></div>
+        <div class="stat"><span class="num">1951</span><span class="label">Loom tradition established</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="story" id="story">
+    <div class="wrap">
+      <div class="story-visual" aria-hidden="true">
+        <svg viewBox="0 0 400 460" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+          <rect width="400" height="460" fill="url(#zigzagMadder)" filter="url(#ikatBlur2)"/>
+        </svg>
+      </div>
+      <div class="story-copy">
+        <span class="eyebrow">Our story</span>
+        <h2 style="margin-top:14px; font-size:clamp(1.9rem,3.2vw,2.5rem)">A pattern that survives only if it is used</h2>
+        <p>Ikat is not printed on — it is planned before a single thread touches the loom. Our weavers tie and dye the yarn itself in calculated sections, so the pattern is already living inside the thread before it ever reaches the shuttle. That's what gives Pochampally ikat its soft, deliberate blur at every edge.</p>
+        <p>We work directly with 38 weaver families around Bhoodan Pochampally, paying by the piece rather than the hour, and keeping every dye batch small enough to trace back to the person who tied it.</p>
+        <p>This website exists so that pattern can travel further than the loom room — to homes, wardrobes and occasions well beyond our village, while the income stays exactly where the thread was tied.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS: a genuine sequence, numbering earns its place -->
+  <section class="process" id="process">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">The weave, in order</span>
+        <h2>Four stages, one continuous hand</h2>
+      </div>
+    </div>
+    <div class="wrap" style="padding:0 32px 0">
+      <div class="process-track">
+        <div class="process-step">
+          <span class="step-no">01 — Design</span>
+          <h3>Graphing the pattern</h3>
+          <p>The motif is charted on graph paper first, mapping exactly where each colour must fall once the yarn is dyed.</p>
+        </div>
+        <div class="process-step">
+          <span class="step-no">02 — Tie &amp; Dye</span>
+          <h3>Resist-tying the yarn</h3>
+          <p>Sections of warp and weft thread are bound tightly and dyed in sequence — one colour, untie, retie, next colour.</p>
+        </div>
+        <div class="process-step">
+          <span class="step-no">03 — Weaving</span>
+          <h3>Matching warp to weft</h3>
+          <p>The dyed threads are mounted on the loom and aligned by hand so the pattern reassembles across the fabric.</p>
+        </div>
+        <div class="process-step">
+          <span class="step-no">04 — Finishing</span>
+          <h3>Wash, press, inspect</h3>
+          <p>Each piece is washed to set the natural dye, hand-pressed, and checked thread-by-thread before it leaves the loom room.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLLECTIONS -->
+  <section id="collections">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Collections</span>
+        <h2>What comes off this loom</h2>
+      </div>
+      <div class="collections-grid">
+        <div class="swatch-card">
+          <svg class="swatch-img" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><rect width="300" height="400" fill="url(#zigzagRust)" filter="url(#ikatBlurSm)"/></svg>
+          <div class="swatch-body">
+            <span class="eyebrow">Signature</span>
+            <h3>Pochampally Silk Sarees</h3>
+            <p>Double-ikat silk, 5.5m, one motif per weaver family.</p>
+          </div>
+        </div>
+        <div class="swatch-card">
+          <svg class="swatch-img" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><rect width="300" height="400" fill="url(#zigzagTurmeric)" filter="url(#ikatBlurSm)"/></svg>
+          <div class="swatch-body">
+            <span class="eyebrow">Everyday</span>
+            <h3>Cotton Ikat Dupattas</h3>
+            <p>Lightweight handloom cotton, single-ikat weft, 2.5m.</p>
+          </div>
+        </div>
+        <div class="swatch-card">
+          <svg class="swatch-img" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><rect width="300" height="400" fill="url(#zigzagMadder)" filter="url(#ikatBlurSm)"/></svg>
+          <div class="swatch-body">
+            <span class="eyebrow">Travel</span>
+            <h3>Ikat Stoles &amp; Scarves</h3>
+            <p>Narrow-loom offcuts, finished by hand, gift-ready.</p>
+          </div>
+        </div>
+        <div class="swatch-card">
+          <svg class="swatch-img" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><rect width="300" height="400" fill="url(#zigzagIndigo)" filter="url(#ikatBlurSm)"/></svg>
+          <div class="swatch-body">
+            <span class="eyebrow">Home</span>
+            <h3>Ikat Table &amp; Bed Linen</h3>
+            <p>Runners, cushion covers and bedcovers, made to size.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRESS / TESTIMONIAL -->
+  <section class="press">
+    <div class="wrap">
+      <div>
+        <p class="quote">"Every saree carries the name of the family who tied it. You're not buying a print — you're buying the three days it took someone to plan it."</p>
+        <p class="quote-attr">— Lakshmi Devi, Master Weaver, Pochampally Loomhouse</p>
+      </div>
+      <div class="press-mentions">
+        <div class="item">GI TAG · Pochampally Ikat, registered craft since 2005</div>
+        <div class="item">TELANGANA HANDLOOM · Featured weaving cluster, Bhoodan Pochampally</div>
+        <div class="item">CRAFT COUNCIL · Natural dye certification, ongoing</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT / ENQUIRY FORM -->
+  <section class="visit" id="visit">
+    <div class="wrap">
+      <div class="visit-info">
+        <span class="eyebrow" style="color:var(--rust)">Visit or order</span>
+        <h2 style="margin-top:14px">Come see the thread being tied</h2>
+        <p>Studio visits are by appointment so a weaver can walk you through the loom in progress. Custom orders — colourway, motif, or size — usually take 3 to 4 weeks depending on the piece.</p>
+        <div class="visit-meta">
+          <div><span class="k">Studio</span>Bhoodan Pochampally, Nalgonda District, Telangana</div>
+          <div><span class="k">Visiting hours</span>Tue–Sun, 10:00 AM – 6:00 PM</div>
+          <div><span class="k">Enquiries</span>hello@pochampallyloomhouse.in · +91 90000 00000</div>
+        </div>
+      </div>
+      <form class="enquiry" id="enquiryForm">
+        <div class="row-2">
+          <div class="field">
+            <label for="name">Full name</label>
+            <input type="text" id="name" name="name" required autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel">
+          </div>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="interest">I'm interested in</label>
+          <select id="interest" name="interest">
+            <option>Studio visit</option>
+            <option>Custom saree order</option>
+            <option>Dupattas &amp; stoles</option>
+            <option>Home linen</option>
+            <option>Wholesale / bulk enquiry</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">Tell us a little more</label>
+          <textarea id="message" name="message" placeholder="Preferred dates, colours, sizing, or occasion..."></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Send enquiry</button>
+        <p class="form-note">We reply within two working days. No payment is taken through this form.</p>
+        <div class="form-success" id="formSuccess">Thank you — your enquiry has been noted. A weaver from the studio will get back to you shortly.</div>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="brand-line">Pochampally Loomhouse</div>
+      <p>A weaver-run collective in Bhoodan Pochampally, Telangana, keeping the double-ikat tradition on the loom and in daily wear.</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#story">Our story</a></li>
+        <li><a href="#process">The weave</a></li>
+        <li><a href="#collections">Collections</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Studio</h4>
+      <ul>
+        <li><a href="#visit">Book a visit</a></li>
+        <li><a href="mailto:hello@pochampallyloomhouse.in">Email us</a></li>
+        <li><a href="tel:+919000000000">Call the loom room</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-base">
+    <span>© 2026 Pochampally Loomhouse. Handwoven in Telangana.</span>
+    <span>Website by Divya Sri Karrolla</span>
+  </div>
+</footer>
+
+<script>
+  const form = document.getElementById('enquiryForm');
+  const success = document.getElementById('formSuccess');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    success.classList.add('show');
+    form.reset();
+    success.scrollIntoView({behavior:'smooth', block:'nearest'});
+  });
+</script>
+
+</body>
+</html>
